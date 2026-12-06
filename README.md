@@ -39,6 +39,11 @@ numberToMalagasy(2026);     // enina amby roapolo sy roa arivo
 formatAriary(1234567);      // 1 234 567 Ar
 ariaryToWords(25000);       // dimy arivo sy roa alina ariary
 parseAriary('15.000 Ar');   // 15000
+
+final phone = MalagasyPhone.tryParse('+261 34 12 345 67')!;
+phone.display;              // 034 12 345 67
+phone.operator.label;       // Telma
+phone.operator.mobileMoney; // MVola
 ```
 
 ## Fonctions
@@ -49,6 +54,8 @@ parseAriary('15.000 Ar');   // 15000
 | `formatAriary(int)` | Montant lisible : `1 234 567 Ar` |
 | `ariaryToWords(int)` | Montant en lettres pour reçus et factures |
 | `parseAriary(String)` | Lit un montant saisi : `« 25.000 Ar »` → `25000` |
+| `MalagasyPhone.tryParse(String)` | Numéro mobile : forme nationale, `+261…`, opérateur, Mobile Money |
+| `isValidMalagasyPhone(String)` | Vérifie un numéro mobile malgache |
 
 ## Comment le malgache écrit les nombres
 
@@ -71,7 +78,7 @@ et milliards (lavitrisa).
 
 - [x] Nombres en lettres malgaches
 - [x] Montants en Ariary
-- [ ] Numéros de téléphone malgaches (opérateur, Mobile Money)
+- [x] Numéros de téléphone malgaches (opérateur, Mobile Money)
 - [ ] Dates en malgache (andro, volana)
 - [ ] Version Python
 

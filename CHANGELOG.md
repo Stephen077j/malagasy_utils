@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- `MalagasyPhone` et `isValidMalagasyPhone` : numéros mobiles malgaches
+  (032/037 Orange, 033 Airtel, 034/038 Telma), formes nationale, +261 et lisible.
+
 ## 0.1.0
 
 - `numberToMalagasy` : nombres en lettres malgaches de 0 à 999 999 999 999.
