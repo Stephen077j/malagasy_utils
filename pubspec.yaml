@@ -1,0 +1,19 @@
+name: malagasy_utils
+description: >-
+  Outils pour applications faites à Madagascar : nombres en lettres malgaches,
+  montants en Ariary. 100 % hors ligne, aucune dépendance.
+version: 0.1.0
+repository: https://github.com/Stephen077j/malagasy_utils
+issue_tracker: https://github.com/Stephen077j/malagasy_utils/issues
+topics:
+  - madagascar
+  - malagasy
+  - i18n
+  - currency
+  - number-to-words
+
+environment:
+  sdk: ^3.0.0
+
+dev_dependencies:
+  test: ^1.25.0
