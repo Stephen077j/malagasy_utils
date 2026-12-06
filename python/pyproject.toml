@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "malagasy-utils"
+version = "0.4.0"
+description = "Outils pour apps malgaches : nombres en lettres malgaches, Ariary, téléphones, dates. Hors ligne, zéro dépendance."
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["madagascar", "malagasy", "ariary", "number-to-words", "i18n"]
+
+[project.urls]
+Source = "https://github.com/Stephen077j/malagasy_utils"
+
+[tool.setuptools]
+packages = ["malagasy_utils"]

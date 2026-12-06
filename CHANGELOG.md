@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- Version Python (`python/`) avec les mêmes fonctions et les mêmes tests.
+- La CI teste Dart et Python (3.10 et 3.13).
+
 ## 0.3.0
 
 - `formatMalagasyDate`, `malagasyMonth`, `malagasyWeekday` : dates en malgache,

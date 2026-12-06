@@ -6,7 +6,8 @@
 ![Hors ligne](https://img.shields.io/badge/100%25-hors%20ligne-brightgreen)
 
 **Les petits outils que chaque application faite à Madagascar doit réécrire.**
-Nombres en lettres malgaches, montants en Ariary… dans un seul paquet Dart/Flutter,
+Nombres en lettres malgaches, montants en Ariary, numéros de téléphone, dates…
+pour **Dart/Flutter** et **Python**,
 **100 % hors ligne**, **sans aucune dépendance**.
 
 > *Fitaovana kely ilain'ny rindranasa rehetra vita eto Madagasikara.*
@@ -48,7 +49,23 @@ phone.operator.mobileMoney; // MVola
 formatMalagasyDate(DateTime(2026, 12, 7)); // Alatsinainy 7 Desambra 2026
 ```
 
-## Fonctions
+## Python
+
+Les mêmes fonctions existent en Python, sans dépendance :
+
+```bash
+pip install "git+https://github.com/Stephen077j/malagasy_utils.git#subdirectory=python"
+```
+
+```python
+from malagasy_utils import number_to_malagasy, format_ariary, parse_phone, format_malagasy_date
+
+number_to_malagasy(125)              # 'dimy amby roapolo amby zato'
+format_ariary(1234567)               # '1 234 567 Ar'
+parse_phone('+261 34 12 345 67').mobile_money  # 'MVola'
+```
+
+## Fonctions (Dart)
 
 | Fonction | Rôle |
 |---|---|
@@ -84,7 +101,7 @@ et milliards (lavitrisa).
 - [x] Montants en Ariary
 - [x] Numéros de téléphone malgaches (opérateur, Mobile Money)
 - [x] Dates en malgache (andro, volana)
-- [ ] Version Python
+- [x] Version Python
 
 Une idée ? Une faute de malgache ? **[Ouvrez un ticket](https://github.com/Stephen077j/malagasy_utils/issues)**
 ou proposez une Pull Request : voir [CONTRIBUTING.md](CONTRIBUTING.md).
