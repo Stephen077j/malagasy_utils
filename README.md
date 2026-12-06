@@ -44,6 +44,8 @@ final phone = MalagasyPhone.tryParse('+261 34 12 345 67')!;
 phone.display;              // 034 12 345 67
 phone.operator.label;       // Telma
 phone.operator.mobileMoney; // MVola
+
+formatMalagasyDate(DateTime(2026, 12, 7)); // Alatsinainy 7 Desambra 2026
 ```
 
 ## Fonctions
@@ -56,6 +58,8 @@ phone.operator.mobileMoney; // MVola
 | `parseAriary(String)` | Lit un montant saisi : `« 25.000 Ar »` → `25000` |
 | `MalagasyPhone.tryParse(String)` | Numéro mobile : forme nationale, `+261…`, opérateur, Mobile Money |
 | `isValidMalagasyPhone(String)` | Vérifie un numéro mobile malgache |
+| `formatMalagasyDate(DateTime)` | Date en malgache, chiffres ou toutes lettres |
+| `malagasyMonth(int)` / `malagasyWeekday(int)` | Nom du mois / du jour |
 
 ## Comment le malgache écrit les nombres
 
@@ -79,7 +83,7 @@ et milliards (lavitrisa).
 - [x] Nombres en lettres malgaches
 - [x] Montants en Ariary
 - [x] Numéros de téléphone malgaches (opérateur, Mobile Money)
-- [ ] Dates en malgache (andro, volana)
+- [x] Dates en malgache (andro, volana)
 - [ ] Version Python
 
 Une idée ? Une faute de malgache ? **[Ouvrez un ticket](https://github.com/Stephen077j/malagasy_utils/issues)**

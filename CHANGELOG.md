@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- `formatMalagasyDate`, `malagasyMonth`, `malagasyWeekday` : dates en malgache,
+  en chiffres ou en toutes lettres.
+
 ## 0.2.0
 
 - `MalagasyPhone` et `isValidMalagasyPhone` : numéros mobiles malgaches
