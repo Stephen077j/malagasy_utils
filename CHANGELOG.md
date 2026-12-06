@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- `malagasyToNumber` (Dart) / `malagasy_to_number` (Python) : lit un nombre
+  écrit en lettres malgaches. Aller-retour vérifié sur 0..100 000.
+
 ## 0.4.0
 
 - Version Python (`python/`) avec les mêmes fonctions et les mêmes tests.

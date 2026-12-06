@@ -2,7 +2,7 @@ name: malagasy_utils
 description: >-
   Outils pour applications faites à Madagascar : nombres en lettres malgaches,
   montants en Ariary. 100 % hors ligne, aucune dépendance.
-version: 0.4.0
+version: 0.5.0
 repository: https://github.com/Stephen077j/malagasy_utils
 issue_tracker: https://github.com/Stephen077j/malagasy_utils/issues
 topics:

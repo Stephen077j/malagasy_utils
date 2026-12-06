@@ -7,4 +7,5 @@ library;
 export 'src/ariary.dart';
 export 'src/dates.dart';
 export 'src/numbers.dart';
+export 'src/parse_numbers.dart';
 export 'src/phone.dart';

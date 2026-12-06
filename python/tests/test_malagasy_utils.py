@@ -9,6 +9,7 @@ from malagasy_utils import (
     format_ariary,
     format_malagasy_date,
     is_valid_malagasy_phone,
+    malagasy_to_number,
     number_to_malagasy,
     parse_ariary,
     parse_phone,
@@ -52,6 +53,22 @@ class NumbersTest(unittest.TestCase):
             w = number_to_malagasy(n)
             self.assertNotIn("  ", w)
             self.assertEqual(w, w.strip())
+
+
+class ParseNumbersTest(unittest.TestCase):
+    def test_exemples(self):
+        self.assertEqual(malagasy_to_number("dimy amby roapolo amby zato"), 125)
+        self.assertEqual(malagasy_to_number("  Roa   ARIVO "), 2000)
+        self.assertEqual(malagasy_to_number("iraika ambin’ny folo"), 11)
+
+    def test_aller_retour(self):
+        for n in list(range(100_001)) + [999_999, 123_456_789, 987_654_321_012, MAX_MALAGASY_NUMBER]:
+            self.assertEqual(malagasy_to_number(number_to_malagasy(n)), n)
+
+    def test_invalides(self):
+        for text in ["", "tsy isa", "roa amby", "folo arivo", "sy", "zato sy"]:
+            with self.subTest(text=text):
+                self.assertIsNone(malagasy_to_number(text))
 
 
 class AriaryTest(unittest.TestCase):
