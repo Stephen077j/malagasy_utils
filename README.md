@@ -36,6 +36,7 @@ numberToMalagasy(21);       // iraika amby roapolo
 numberToMalagasy(125);      // dimy amby roapolo amby zato
 numberToMalagasy(1999);     // sivy amby sivifolo amby sivinjato sy arivo
 numberToMalagasy(2026);     // enina amby roapolo sy roa arivo
+malagasyToNumber('dimy amby roapolo amby zato'); // 125
 
 formatAriary(1234567);      // 1 234 567 Ar
 ariaryToWords(25000);       // dimy arivo sy roa alina ariary
@@ -70,6 +71,7 @@ parse_phone('+261 34 12 345 67').mobile_money  # 'MVola'
 | Fonction | Rôle |
 |---|---|
 | `numberToMalagasy(int)` | Nombre en lettres malgaches (0 à 999 999 999 999) |
+| `malagasyToNumber(String)` | L'inverse : « dimy amby roapolo amby zato » → `125` |
 | `formatAriary(int)` | Montant lisible : `1 234 567 Ar` |
 | `ariaryToWords(int)` | Montant en lettres pour reçus et factures |
 | `parseAriary(String)` | Lit un montant saisi : `« 25.000 Ar »` → `25000` |

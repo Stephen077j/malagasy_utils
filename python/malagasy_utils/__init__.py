@@ -14,6 +14,7 @@ from typing import Optional
 __all__ = [
     "MAX_MALAGASY_NUMBER",
     "number_to_malagasy",
+    "malagasy_to_number",
     "format_ariary",
     "ariary_to_words",
     "parse_ariary",
@@ -25,7 +26,7 @@ __all__ = [
     "format_malagasy_date",
 ]
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 # --- Nombres -----------------------------------------------------------------
 
@@ -96,6 +97,67 @@ def number_to_malagasy(n: int) -> str:
     if billions:
         parts.append(f"{_count_word(billions)} lavitrisa")
     return " sy ".join(parts)
+
+
+_UNIT_WORDS = {"iray": 1, "iraika": 1, "isa": 1, "roa": 2, "telo": 3, "efatra": 4,
+               "dimy": 5, "enina": 6, "fito": 7, "valo": 8, "sivy": 9}
+_TEN_WORDS = {w: i * 10 for i, w in enumerate(_TENS) if w}
+_HUNDRED_WORDS = {w: i * 100 for i, w in enumerate(_HUNDREDS) if w}
+_TEEN = " ambin'ny folo"
+
+
+def _parse_atom(atom: str) -> Optional[int]:
+    if atom.endswith(_TEEN):
+        unit = _UNIT_WORDS.get(atom[: -len(_TEEN)])
+        return None if unit is None else 10 + unit
+    for table in (_UNIT_WORDS, _TEN_WORDS, _HUNDRED_WORDS):
+        if atom in table:
+            return table[atom]
+    return None
+
+
+def _parse_below_1000(text: str) -> Optional[int]:
+    total = 0
+    for part in text.split(" amby "):
+        value = _parse_atom(part)
+        if value is None:
+            return None
+        total += value
+    return total
+
+
+def _parse_group(group: str) -> Optional[int]:
+    for suffix, mult in ((" lavitrisa", 1_000_000_000), (" tapitrisa", 1_000_000)):
+        if group.endswith(suffix):
+            count = _parse_below_1000(group[: -len(suffix)])
+            return None if count is None else count * mult
+    if group == "arivo":
+        return 1000
+    for suffix, mult in ((" arivo", 1000), (" alina", 10_000), (" hetsy", 100_000)):
+        if group.endswith(suffix):
+            digit = _UNIT_WORDS.get(group[: -len(suffix)])
+            return None if digit is None else digit * mult
+    return _parse_below_1000(group)
+
+
+def malagasy_to_number(text: str) -> Optional[int]:
+    """Lit un nombre écrit en lettres malgaches (l'inverse de number_to_malagasy).
+
+    >>> malagasy_to_number('dimy amby roapolo amby zato')
+    125
+    """
+    text = re.sub(r"\s+", " ", text.strip().lower()).replace("’", "'").replace("`", "'")
+    if not text:
+        return None
+    if text == "aotra":
+        return 0
+    total = 0
+    for group in text.split(" sy "):
+        value = _parse_group(group)
+        if value is None:
+            return None
+        total += value
+    return total
 
 
 # --- Ariary ------------------------------------------------------------------
